@@ -1,6 +1,9 @@
 # MIXAL programming
+
 ## MIX computer structure
+
 ### registers
+
 - rA
 - rX
 - rJ
@@ -10,19 +13,25 @@
 - rI4
 - rI5
 - rI6
+
 ### flags
+
 - cmp
 - overflow
+
 ### i/o
-- magnetic tape (number : 0 ~ 7)
-- disks and drums (number : 8 ~ 15)
-- card reader (number : 16)
-- card punch (number : 17)
-- line printer (number : 18)
-- paper tape (number : 19)
+
+- magnetic tape (number: 0 ~ 7)
+- disks and drums (number: 8 ~ 15)
+- card reader (number: 16)
+- card punch (number: 17)
+- line printer (number: 18)
+- paper tape (number: 19)
+
 ### memory
-- 4000 CELLS (number : 0 ~ 3999)
-- word : 1 sign + 5 bytes
+
+- 4000 CELLS (number: 0 ~ 3999)
+- word: 1 sign + 5 bytes
 - one cell can store
 
 |sign|1|2|3|4|5|
@@ -44,13 +53,17 @@
 |7|48 =|49 $|50 <|51 >|52 |53 ;|54 : |55 '|
 |8|56 |57 |58 |59 |60 |61 |62 |63 |
 ## MIX computer instruction set
+
 ### control the amount of instrution operator, keep common used, reduce spare, extra, useless.
+
 ### loading instruction operators
+
 - LDA
 - LDX
 - LDi
 
 ### storing instruction operators
+
 - STA
 - STX
 - STi
@@ -58,12 +71,14 @@
 - STZ
 
 ### arithmetic operators
+
 - ADD
 - SUB
 - MUL
 - DIV
 
 ### assigning value operators
+
 - ENTA (spare, extra, useless)
 - ENTX (spare, extra, useless)
 - ENTJ (spare, extra, useless)
@@ -78,11 +93,13 @@
 - DECi (spare, extra, useless)
 
 ### comparison operators
+
 - CMPA
 - CMPX
 - CMPi
 
 ### jump operators
+
 - JMP
 - JSJ
 - JOV
@@ -101,14 +118,16 @@
 - JiP (spare, extra, useless)
 
 ### miscellaneous operators
+
 - SLA, SRA
 - SLAX, SRAX
 - SLC, SRC
-- MOVE 
+- MOVE
 - NOP
 - HLT
 
 ### input-output operators
+
 - IN
 - OUT
 - IOC
@@ -116,20 +135,24 @@
 - JBUS
 
 ### conversion operators
+
 - NUM
 - CHAR
 
 ## MIXAL
+
 ### MIXAL pseudo-operation
+
 - EQU
 - ORIG
 - END
 - CON
 - *+3 (self plus three)
+
 ### basic programming topic
+
 - basic instruction operator
 - judge statement and loop
 - array
 - pointer
 - function
-
