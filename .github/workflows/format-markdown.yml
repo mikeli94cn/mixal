@@ -1,0 +1,59 @@
+name: Format Markdown
+
+on:
+  schedule:
+    # Midnight US/Pacific: 07:00 UTC during PDT, 08:00 UTC during PST.
+    # Both run; the gate step lets only the one that is actually 00:xx Pacific continue.
+    - cron: "0 7 * * *"
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Continue only at midnight US/Pacific
+        id: gate
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(TZ=America/Los_Angeles date +%H)" != "00" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - name: Run md_formatter.py
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/mikeli94cn/python/main/md_formatter.py \
+            -o "$RUNNER_TEMP/md_formatter.py"
+          python3 "$RUNNER_TEMP/md_formatter.py" . --no-backup --keep-urls
+
+      - name: Open or update the review PR
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "All Markdown already formatted."
+            exit 0
+          fi
+          branch=automation/format-markdown
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add -A
+          git commit -m "Format Markdown with md_formatter"
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number -q '.[0].number')" ]; then
+            gh pr create --base "$BASE" --head "$branch" \
+              --title "Format Markdown (daily)" \
+              --body "Automated run of md_formatter.py (--keep-urls). Please review the diff before merging."
+          fi
